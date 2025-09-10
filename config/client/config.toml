@@ -1,0 +1,12 @@
+channel_buffer = 1
+
+[logger]
+level = "debug"
+
+[serial]
+port = "COM4"
+baudrate = 115200
+
+[server]
+host = "127.0.0.1"
+port = 8888

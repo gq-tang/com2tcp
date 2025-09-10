@@ -1,0 +1,18 @@
+[package]
+name = "com2tcp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.99"
+chrono = "0.4.41"
+clap = { version = "4.5.46", features = ["derive"] }
+hex = "0.4.3"
+serde = { version = "1.0.219", features = ["derive"] }
+time = { version = "0.3.43", features = ["macros"] }
+tokio = { version = "1.47.1", features = ["full"] }
+tokio-serial = "5.4.5"
+toml = "0.9.5"
+tracing = "0.1.41"
+tracing-appender = "0.2.3"
+tracing-subscriber = { version = "0.3.20", features = ["env-filter", "fmt", "json", "local-time", "time"] }
