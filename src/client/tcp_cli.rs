@@ -25,6 +25,12 @@ impl Default for Config {
     }
 }
 
+impl Config {
+    fn get_addr(&self) -> String {
+        format!("{}:{}", self.host, self.port)
+    }
+}
+
 pub struct TcpClient {
     cfg: Config,
     serial_tx: mpsc::Sender<Vec<u8>>,            // tcp -> serial
@@ -48,7 +54,7 @@ impl TcpClient {
     }
 
     pub async fn run(&mut self) -> Result<()> {
-        let addr = format!("{}:{}", self.cfg.host, self.cfg.port);
+        let addr = self.cfg.get_addr();
         info!(addr=%addr,"TcpClient connecting...");
 
         let stream = TcpStream::connect(addr).await?;

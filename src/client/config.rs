@@ -1,4 +1,5 @@
 use super::tcp_cli;
+use crate::client::udp_cli;
 use crate::common::logger;
 use crate::common::serial;
 use serde::Deserialize;
@@ -9,6 +10,7 @@ pub struct Config {
     pub logger: logger::Config,
     pub serial: serial::Config,
     pub server: tcp_cli::Config,
+    pub discovery: udp_cli::Config,
 }
 
 impl Default for Config {
@@ -18,6 +20,7 @@ impl Default for Config {
             logger: logger::Config::default(),
             serial: serial::Config::default(),
             server: tcp_cli::Config::default(),
+            discovery: udp_cli::Config::default(),
         }
     }
 }
